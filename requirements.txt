@@ -1,0 +1,6 @@
+flask
+openai
+psycopg2
+pandas
+beautifulsoup4
+requests

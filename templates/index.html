@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Personal Care Chatbot</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            padding: 40px;
+        }
+
+        #chatbox {
+            width: 500px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        #messages {
+            height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+        }
+
+        button {
+            padding: 10px;
+        }
+
+        .user {
+            color: blue;
+        }
+
+        .bot {
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="chatbox">
+    <h2>💄 Personal Care Chatbot</h2>
+
+    <div id="messages"></div>
+
+    <input type="text" id="userInput" placeholder="Ask about lipstick...">
+    <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+
+function sendMessage() {
+
+    let input = document.getElementById("userInput");
+    let message = input.value;
+
+    if(message === "") return;
+
+    let messages = document.getElementById("messages");
+
+    messages.innerHTML += "<p class='user'><b>You:</b> " + message + "</p>";
+
+    fetch("/chat", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({message: message})
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        messages.innerHTML += "<p class='bot'><b>Bot:</b> " + data.response + "</p>";
+
+        messages.scrollTop = messages.scrollHeight;
+
+    });
+
+    input.value = "";
+
+}
+
+</script>
+
+</body>
+</html>
